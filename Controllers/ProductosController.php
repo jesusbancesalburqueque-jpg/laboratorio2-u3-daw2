@@ -12,6 +12,31 @@ class ProductosController extends Controller
         ]);
     }
 
-    // En el laboratorio implementarás apiGetFiltros() y la búsqueda JSON aquí.
-    // La consulta de datos debe ir en los modelos, no en la vista.
+    public function apiGetFiltros(): void
+    {
+        $categoriaId = filter_input(INPUT_GET, 'categoria_id', FILTER_VALIDATE_INT) ?: 0;
+        $this->responderJson($this->model->filtrosPorCategoria($categoriaId));
+    }
+
+    public function listar(): void
+    {
+        $categoriaId = filter_input(INPUT_GET, 'categoria_id', FILTER_VALIDATE_INT) ?: 0;
+
+        $texto = $_GET['q'] ?? '';
+        $texto = is_string($texto) ? trim($texto) : '';
+
+        $filtros = $_GET['filtros'] ?? [];
+        $filtros = is_array($filtros) ? $filtros : [];
+
+        $this->responderJson(
+            $this->model->buscar($categoriaId, $texto, $filtros)
+        );
+    }
+
+    private function responderJson(array $datos): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($datos, JSON_UNESCAPED_UNICODE);
+        exit;
+    }
 }

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($title ?? 'Laboratorio EAV', ENT_QUOTES, 'UTF-8') ?></title>
+    <link rel="stylesheet" href="<?= BASE_URL ?>/Public/css/estilos.css">
 </head>
 <body>
     <nav>

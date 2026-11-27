@@ -1,0 +1,138 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #243044;
+    background: #f3f6fb;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    padding: 18px 28px;
+    background: #173456;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    width: min(1120px, calc(100% - 32px));
+    margin: 32px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px #1d355719;
+}
+
+h1 {
+    margin: 0 0 26px;
+    font-size: 30px;
+}
+
+main>label,
+.filtro label {
+    display: block;
+    margin: 16px 0 7px;
+    font-weight: 600;
+}
+
+select,
+input[type="search"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+}
+
+main>select,
+main>input[type="search"] {
+    max-width: 360px;
+}
+
+select:focus,
+input:focus {
+    outline: 2px solid #6ca4ed;
+    outline-offset: 1px;
+}
+
+#filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.filtro {
+    flex: 1 1 180px;
+    max-width: 260px;
+    padding: 12px;
+    background: #f7faff;
+    border: 1px solid #dce8f8;
+    border-radius: 9px;
+}
+
+.filtro label {
+    margin-top: 0;
+}
+
+.tabla-scroll {
+    overflow-x: auto;
+    margin-top: 24px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th,
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #e1e7ef;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #eaf1fb;
+}
+
+tbody tr:hover {
+    background: #f5f9ff;
+}
+
+td:first-child {
+    font-weight: 600;
+}
+
+td:last-child {
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 18px;
+    }
+
+    .filtro {
+        max-width: none;
+    }
+
+    table {
+        min-width: 650px;
+    }
+}
